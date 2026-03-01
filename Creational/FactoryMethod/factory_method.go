@@ -1,11 +1,25 @@
 // Package factory_method is an example of the Factory Method pattern.
+//
+// In the following example, we are implementing a product creation system.
+// The Creator defines a factory method that creates products based on an action.
+// Concrete products implement a common interface, allowing them to be used
+// interchangeably.
+//
+// This usage example demonstrates:
+//  1. Creator interface with factory method for creating products
+//  2. Product interface that all products must implement
+//  3. ConcreteCreator that implements the factory method
+//  4. Concrete products (A, B, C) with specific implementations
+//
+// The example is meant to show how to delegate object creation to subclasses
+// and provide a way to create objects without specifying exact classes.
 package factory_method
 
 import (
 	"log"
 )
 
-// action helps clients to find out available actions.
+// action represents the type of product to create.
 type action string
 
 const (
@@ -14,27 +28,27 @@ const (
 	C action = "C"
 )
 
-// Creator provides a factory interface.
+// Creator defines the factory method interface.
 type Creator interface {
 	CreateProduct(action action) Product // Factory Method
 }
 
-// Product provides a product interface.
-// All products returned by factory must provide a single interface.
+// Product defines the interface for all products created by the factory.
 type Product interface {
-	Use() string // Every product should be usable
+	Use() string // Every product must be usable
 }
 
-// ConcreteCreator implements Creator interface.
+// ConcreteCreator implements the Creator interface.
 type ConcreteCreator struct{}
 
-// NewCreator is the ConcreteCreator constructor.
+// NewCreator creates a new ConcreteCreator.
 func NewCreator() Creator {
 	return &ConcreteCreator{}
 }
 
-// CreateProduct is a Factory Method.
-func (p *ConcreteCreator) CreateProduct(action action) Product {
+// CreateProduct is the factory method that creates products based on action.
+// It returns a product matching the requested action or logs fatal error.
+func (c *ConcreteCreator) CreateProduct(action action) Product {
 	var product Product
 
 	switch action {
@@ -51,32 +65,32 @@ func (p *ConcreteCreator) CreateProduct(action action) Product {
 	return product
 }
 
-// ConcreteProductA implements product "A".
+// ConcreteProductA implements Product for action A.
 type ConcreteProductA struct {
 	action string
 }
 
-// Use returns product action.
+// Use returns the product's action identifier.
 func (p *ConcreteProductA) Use() string {
 	return p.action
 }
 
-// ConcreteProductB implements product "B".
+// ConcreteProductB implements Product for action B.
 type ConcreteProductB struct {
 	action string
 }
 
-// Use returns product action.
+// Use returns the product's action identifier.
 func (p *ConcreteProductB) Use() string {
 	return p.action
 }
 
-// ConcreteProductC implements product "C".
+// ConcreteProductC implements Product for action C.
 type ConcreteProductC struct {
 	action string
 }
 
-// Use returns product action.
+// Use returns the product's action identifier.
 func (p *ConcreteProductC) Use() string {
 	return p.action
 }
